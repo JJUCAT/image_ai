@@ -8,7 +8,7 @@
 
 ```
 project_distance_table.csv ──load──> [x|y] 投影点
-        ↓ compute_projected_area（斜对角四边形 + 边界镜像）
+        ↓ compute_projected_area（中心差分雅可比行列式 + 边界点对称镜像）
   投影面积表（192×320）
         ├──> project_area_table.csv     文本表
         ├──> project_area_table.bin     二进制表（见下方格式协议）

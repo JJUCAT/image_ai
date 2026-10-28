@@ -85,91 +85,58 @@ def load_distance_table(csv_path):
 
 
 def compute_projected_area(coord_table):
-    """按四个斜对角像素的投影点围成四边形，计算每像素的投影面积。
+    """按中心差分雅可比行列式计算每像素的投影面积（像素真实脚印）。
 
-    中间像素 (i, j) 的投影面积 = 四个斜对角像素 (i-1, j-1)、(i-1, j+1)、
-    (i+1, j+1)、(i+1, j-1) 的投影点围成四边形的面积（鞋带公式）。
+    像素 (i, j) 的投影面积 = 投影映射局部雅可比行列式的绝对值，雅可比
+    用四个边邻像素的投影点做中心差分估计：
 
-    边界像素缺少的对角像素用存在的对角像素镜像补全（镜像中心为中间像素
-    的投影点）：
-    - 缺两个对角（边像素）：优先左右镜像（缺左/右对角时）或上下镜像
-      （缺上/下对角时），只翻转 x 或 y 一个坐标；
-    - 缺三个对角（角像素）：仅有的对角先做左右镜像、再上下镜像、
-      最后对角镜像（点对称，两个坐标都翻转）。
+        dx/di = (x_S - x_N) / 2    dx/dj = (x_E - x_W) / 2
+        dy/di = (y_S - y_N) / 2    dy/dj = (y_E - y_W) / 2
+        面积 = |dx/di * dy/dj - dx/dj * dy/di|
 
-    自身、所用对角像素或镜像源像素无效（inf）时，投影面积记为 inf。
+    数组边界缺少的边邻像素用对侧边邻像素点对称镜像补全（镜像中心为
+    中间像素的投影点，即 2c - 对侧；与原角点的「对角镜像」同为点对称
+    操作，仅镜像对象由对角点改为边邻点——中心差分只消费边邻点，对任
+    意局部仿射映射精确）：
+    - 边像素缺一个边邻：顶行用下邻、底行用上邻、左列用右邻、
+      右列用左邻镜像补全；
+    - 角像素缺两个边邻：两个方向各自用对侧边邻点对称补全。
+
+    自身、边邻像素或镜像源像素无效（inf）时，投影面积记为 inf。
     返回 shape=(rows, cols) 的 float 数组。
     """
     rows, cols, _ = coord_table.shape
     i_all = np.arange(rows)[:, None]
     j_all = np.arange(cols)[None, :]
-    cx = coord_table[..., 0]
-    cy = coord_table[..., 1]
 
     def grab(di, dj):
         """取 (i+di, j+dj) 处的投影点，越界时取边界值。"""
         return coord_table[np.clip(i_all + di, 0, rows - 1),
                            np.clip(j_all + dj, 0, cols - 1)]
 
-    # 左右镜像（x 关于中心翻转）、上下镜像（y 关于中心翻转）
-    def lr(src):
-        return np.stack([2.0 * cx - src[..., 0], src[..., 1]], axis=-1)
+    n_raw, s_raw = grab(-1, 0), grab(1, 0)
+    w_raw, e_raw = grab(0, -1), grab(0, 1)
 
-    def ud(src):
-        return np.stack([src[..., 0], 2.0 * cy - src[..., 1]], axis=-1)
-
-    # 四个对角像素的投影点；出界处用存在的对角像素镜像补全。
-    # inf 坐标参与乘减会产生 nan 与 RuntimeWarning，无效值随后被掩码剔除
+    # inf 坐标参与镜像减法会产生 nan 与 RuntimeWarning，无效值随后被掩码剔除
     with np.errstate(invalid="ignore"):
-        # 左上角 (i-1,j-1)：界内取原值；角点 (0,0) 仅剩右下角做对角镜像；
-        # 顶行缺左上/右上两角，用左下角上下镜像；左列缺左上/左下两角，
-        # 用右上角左右镜像
-        tl_in = ((i_all >= 1) & (j_all >= 1))[..., None]
-        tl00 = ((i_all == 0) & (j_all == 0))[..., None]
-        tl_row0 = (i_all == 0)[..., None]
-        tl = np.where(tl_in, grab(-1, -1),
-             np.where(tl00, 2.0 * coord_table - grab(1, 1),
-               np.where(tl_row0, ud(grab(1, -1)), lr(grab(-1, 1)))))
+        # 出界边邻用对侧边邻点对称镜像补全（2c - 对侧）；
+        # 镜像源取越界方向的对侧（边行/列处必在界内）
+        n = np.where((i_all == 0)[..., None], 2.0 * coord_table - s_raw, n_raw)
+        s = np.where((i_all == rows - 1)[..., None], 2.0 * coord_table - n_raw, s_raw)
+        w = np.where((j_all == 0)[..., None], 2.0 * coord_table - e_raw, w_raw)
+        e = np.where((j_all == cols - 1)[..., None], 2.0 * coord_table - w_raw, e_raw)
 
-        # 右上角 (i-1,j+1)：角点 (0,cols-1) 仅剩左下角做对角镜像；
-        # 顶行用右下角上下镜像；右列缺右上/右下两角，用左上角左右镜像
-        tr_in = ((i_all >= 1) & (j_all <= cols - 2))[..., None]
-        tr0c = ((i_all == 0) & (j_all == cols - 1))[..., None]
-        tr_row0 = (i_all == 0)[..., None]
-        tr = np.where(tr_in, grab(-1, 1),
-             np.where(tr0c, 2.0 * coord_table - grab(1, -1),
-               np.where(tr_row0, ud(grab(1, 1)), lr(grab(-1, -1)))))
+        # 中心差分雅可比行列式: |det J| = |dx/di*dy/dj - dx/dj*dy/di|
+        dx_di = (s[..., 0] - n[..., 0]) / 2.0
+        dy_di = (s[..., 1] - n[..., 1]) / 2.0
+        dx_dj = (e[..., 0] - w[..., 0]) / 2.0
+        dy_dj = (e[..., 1] - w[..., 1]) / 2.0
+        area = np.abs(dx_di * dy_dj - dx_dj * dy_di)
 
-        # 右下角 (i+1,j+1)：角点 (rows-1,cols-1) 仅剩左上角做对角镜像；
-        # 底行用右上角上下镜像；右列缺右上/右下两角，用左下角左右镜像
-        br_in = ((i_all <= rows - 2) & (j_all <= cols - 2))[..., None]
-        brlc = ((i_all == rows - 1) & (j_all == cols - 1))[..., None]
-        br_rowL = (i_all == rows - 1)[..., None]
-        br = np.where(br_in, grab(1, 1),
-             np.where(brlc, 2.0 * coord_table - grab(-1, -1),
-               np.where(br_rowL, ud(grab(-1, 1)), lr(grab(1, -1)))))
-
-        # 左下角 (i+1,j-1)：角点 (rows-1,0) 仅剩右上角做对角镜像；
-        # 底行用左上角上下镜像；左列缺左上/左下两角，用右下角左右镜像
-        bl_in = ((i_all <= rows - 2) & (j_all >= 1))[..., None]
-        blr0 = ((i_all == rows - 1) & (j_all == 0))[..., None]
-        bl_rowL = (i_all == rows - 1)[..., None]
-        bl = np.where(bl_in, grab(1, -1),
-             np.where(blr0, 2.0 * coord_table - grab(-1, 1),
-               np.where(bl_rowL, ud(grab(-1, -1)), lr(grab(1, 1)))))
-
-        # 鞋带公式: A = 0.5 * |Σ x_k*y_{k+1} - Σ y_k*x_{k+1}|
-        sum1 = (tl[..., 0] * tr[..., 1] + tr[..., 0] * br[..., 1]
-                + br[..., 0] * bl[..., 1] + bl[..., 0] * tl[..., 1])
-        sum2 = (tl[..., 1] * tr[..., 0] + tr[..., 1] * br[..., 0]
-                + br[..., 1] * bl[..., 0] + bl[..., 1] * tl[..., 0])
-        quad_area = 0.5 * np.abs(sum1 - sum2)
-
-    corners_valid = (np.isfinite(tl).all(axis=-1) & np.isfinite(tr).all(axis=-1)
-                     & np.isfinite(br).all(axis=-1) & np.isfinite(bl).all(axis=-1))
-    center_valid = np.isfinite(coord_table).all(axis=-1)
-    valid = corners_valid & center_valid
-    return np.where(valid, quad_area, np.inf)
+    valid = (np.isfinite(coord_table).all(axis=-1)
+             & np.isfinite(n).all(axis=-1) & np.isfinite(s).all(axis=-1)
+             & np.isfinite(w).all(axis=-1) & np.isfinite(e).all(axis=-1))
+    return np.where(valid, area, np.inf)
 
 
 def save_area_table(area_table, csv_path):
