@@ -1,0 +1,20 @@
+{
+  "input": "test",
+  "output": "output",
+  "flows": {
+    "0.jpg": [
+      ["sobel"],
+      ["pool2"],
+      ["Laplacian"]
+    ],
+    "1.jpg": [
+      ["S1x", "S1y"]
+    ],
+    "2.jpg": [
+      ["D1x", "D1y"]
+    ],
+    "default": [
+      ["sobel"]
+    ]
+  }
+}
