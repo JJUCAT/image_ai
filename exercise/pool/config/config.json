@@ -1,0 +1,18 @@
+{
+  "input": "test",
+  "output": "output",
+  "seed": 2024,
+  "flows": {
+    "1.jpg": [
+      ["max2", "avg2", "rand2", "l22", "median2"]
+    ],
+    "1_sobel.jpg": [
+      ["sobel"],
+      ["max2", "avg2", "rand2", "l22", "median2"]
+    ],
+    "default": [
+      ["max2"],
+      ["avg2"]
+    ]
+  }
+}
