@@ -1,0 +1,70 @@
+<mxfile host="Electron">
+  <diagram name="第 1 页" id="aL7n9rhghkqt9vN30ri0">
+    <mxGraphModel dx="982" dy="608" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="b5nXJ1gOKJvG50o7Mgo5-5" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;direction=south;multiple=1;" value="" vertex="1">
+          <mxGeometry height="100" width="60" x="120" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="b5nXJ1gOKJvG50o7Mgo5-6" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="13 W" vertex="1">
+          <mxGeometry height="30" width="60" x="120" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="b5nXJ1gOKJvG50o7Mgo5-7" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="13 H" vertex="1">
+          <mxGeometry height="30" width="60" x="60" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="b5nXJ1gOKJvG50o7Mgo5-8" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="128 C" vertex="1">
+          <mxGeometry height="30" width="60" x="170" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="b5nXJ1gOKJvG50o7Mgo5-9" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="G1HT3" vertex="1">
+          <mxGeometry height="30" width="60" x="130" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="b5nXJ1gOKJvG50o7Mgo5-10" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;direction=south;multiple=1;" value="" vertex="1">
+          <mxGeometry height="100" width="60" x="360" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="b5nXJ1gOKJvG50o7Mgo5-11" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="13 W" vertex="1">
+          <mxGeometry height="30" width="60" x="360" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="b5nXJ1gOKJvG50o7Mgo5-12" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="13 H" vertex="1">
+          <mxGeometry height="30" width="60" x="300" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="b5nXJ1gOKJvG50o7Mgo5-13" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="128 C" vertex="1">
+          <mxGeometry height="30" width="60" x="410" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="b5nXJ1gOKJvG50o7Mgo5-14" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="G2HT3" vertex="1">
+          <mxGeometry height="30" width="60" x="370" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="b5nXJ1gOKJvG50o7Mgo5-17" parent="1" style="shape=orEllipse;perimeter=ellipsePerimeter;whiteSpace=wrap;html=1;backgroundOutline=1;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="250" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="b5nXJ1gOKJvG50o7Mgo5-18" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="张量深度拼接/通道维拼接" vertex="1">
+          <mxGeometry height="30" width="85" x="225" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="b5nXJ1gOKJvG50o7Mgo5-21" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="13 W" vertex="1">
+          <mxGeometry height="30" width="60" x="600" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="b5nXJ1gOKJvG50o7Mgo5-22" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="13 H" vertex="1">
+          <mxGeometry height="30" width="60" x="540" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="b5nXJ1gOKJvG50o7Mgo5-23" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="256 C" vertex="1">
+          <mxGeometry height="30" width="60" x="670" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="b5nXJ1gOKJvG50o7Mgo5-24" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="GHT3" vertex="1">
+          <mxGeometry height="30" width="60" x="630" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="b5nXJ1gOKJvG50o7Mgo5-25" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;direction=south;multiple=1;" value="" vertex="1">
+          <mxGeometry height="100" width="60" x="630" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="b5nXJ1gOKJvG50o7Mgo5-20" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;direction=south;multiple=1;" value="" vertex="1">
+          <mxGeometry height="100" width="60" x="600" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="b5nXJ1gOKJvG50o7Mgo5-26" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="460" y="220" as="sourcePoint" />
+            <mxPoint x="530" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
