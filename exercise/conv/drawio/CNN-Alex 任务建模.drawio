@@ -1,0 +1,87 @@
+<mxfile host="Electron">
+  <diagram name="第 1 页" id="N5_lww0iPqkaJDSpdlab">
+    <mxGraphModel dx="1143" dy="807" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ZhGY-_mYkHYNpRz9Qf5_-4" edge="1" parent="1" source="ZhGY-_mYkHYNpRz9Qf5_-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ZhGY-_mYkHYNpRz9Qf5_-3" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="260" y="40" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZhGY-_mYkHYNpRz9Qf5_-5" connectable="0" parent="ZhGY-_mYkHYNpRz9Qf5_-4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="归一化，样本多样性处理" vertex="1">
+          <mxGeometry relative="1" x="-0.8375" y="1" as="geometry">
+            <mxPoint x="79" y="17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZhGY-_mYkHYNpRz9Qf5_-1" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="RGB 图像" vertex="1">
+          <mxGeometry height="80" width="120" x="200" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ZhGY-_mYkHYNpRz9Qf5_-26" edge="1" parent="1" source="ZhGY-_mYkHYNpRz9Qf5_-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#0000FF;strokeWidth=3;" target="ZhGY-_mYkHYNpRz9Qf5_-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZhGY-_mYkHYNpRz9Qf5_-3" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;br&gt;&lt;div&gt;网络输入&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="200" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="ZhGY-_mYkHYNpRz9Qf5_-9" edge="1" parent="1" source="ZhGY-_mYkHYNpRz9Qf5_-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#FF0000;strokeWidth=3;" target="ZhGY-_mYkHYNpRz9Qf5_-23">
+          <mxGeometry relative="1" x="0.682" as="geometry" />
+        </mxCell>
+        <mxCell id="ZhGY-_mYkHYNpRz9Qf5_-25" connectable="0" parent="ZhGY-_mYkHYNpRz9Qf5_-9" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="更新权重参数" vertex="1">
+          <mxGeometry relative="1" x="0.6971" as="geometry">
+            <mxPoint x="50" y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZhGY-_mYkHYNpRz9Qf5_-15" edge="1" parent="1" source="ZhGY-_mYkHYNpRz9Qf5_-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="ZhGY-_mYkHYNpRz9Qf5_-14" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZhGY-_mYkHYNpRz9Qf5_-16" connectable="0" parent="ZhGY-_mYkHYNpRz9Qf5_-15" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="softmax 归一化" vertex="1">
+          <mxGeometry relative="1" x="0.05" y="2" as="geometry">
+            <mxPoint x="58" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZhGY-_mYkHYNpRz9Qf5_-6" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="网络输出&lt;div&gt;原始得分 logits&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="200" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="ZhGY-_mYkHYNpRz9Qf5_-19" edge="1" parent="1" source="ZhGY-_mYkHYNpRz9Qf5_-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="ZhGY-_mYkHYNpRz9Qf5_-18" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZhGY-_mYkHYNpRz9Qf5_-20" connectable="0" parent="ZhGY-_mYkHYNpRz9Qf5_-19" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="损失函数计算误差" vertex="1">
+          <mxGeometry relative="1" x="-0.1688" y="-1" as="geometry">
+            <mxPoint x="61" y="59" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZhGY-_mYkHYNpRz9Qf5_-14" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;span style=&quot;text-decoration-line: inherit; background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;预测标签概率分布&lt;/span&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="200" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="ZhGY-_mYkHYNpRz9Qf5_-18" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="误差" vertex="1">
+          <mxGeometry height="80" width="120" x="400" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="ZhGY-_mYkHYNpRz9Qf5_-22" edge="1" parent="1" source="ZhGY-_mYkHYNpRz9Qf5_-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="360" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZhGY-_mYkHYNpRz9Qf5_-21" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;span style=&quot;text-decoration-line: inherit; background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;标注/先验&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;text-decoration-line: inherit; background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;标签概率分布&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="300" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="ZhGY-_mYkHYNpRz9Qf5_-27" edge="1" parent="1" source="ZhGY-_mYkHYNpRz9Qf5_-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#0000FF;strokeWidth=3;" target="ZhGY-_mYkHYNpRz9Qf5_-6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="417.6" y="260" />
+              <mxPoint x="302.4" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZhGY-_mYkHYNpRz9Qf5_-23" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="权重参数" vertex="1">
+          <mxGeometry height="80" width="120" x="400" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="ZhGY-_mYkHYNpRz9Qf5_-28" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=#0000FF;fontSize=18;" value="前向传播" vertex="1">
+          <mxGeometry height="110" width="30" x="170" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="ZhGY-_mYkHYNpRz9Qf5_-31" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=#FF0000;fontSize=18;" value="反向传播" vertex="1">
+          <mxGeometry height="110" width="30" x="470" y="290" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

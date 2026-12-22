@@ -1,0 +1,79 @@
+<mxfile host="Electron">
+  <diagram name="第 1 页" id="LJqxF4A7s33TS6sq-vlR">
+    <mxGraphModel dx="1203" dy="729" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="6Vdr-TpfTsx_hQN2Xz6n-3" edge="1" parent="1" source="6Vdr-TpfTsx_hQN2Xz6n-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="6Vdr-TpfTsx_hQN2Xz6n-2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6Vdr-TpfTsx_hQN2Xz6n-4" connectable="0" parent="6Vdr-TpfTsx_hQN2Xz6n-3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="池化 &amp;amp; 展平" vertex="1">
+          <mxGeometry relative="1" x="-0.1" y="3" as="geometry">
+            <mxPoint x="37" y="2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6Vdr-TpfTsx_hQN2Xz6n-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="T6&lt;div&gt;13x13x256&lt;/div&gt;" vertex="1">
+          <mxGeometry height="40" width="80" x="160" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="6Vdr-TpfTsx_hQN2Xz6n-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="T6V&lt;div&gt;1x9216&lt;/div&gt;" vertex="1">
+          <mxGeometry height="40" width="80" x="160" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="6Vdr-TpfTsx_hQN2Xz6n-10" edge="1" parent="1" source="6Vdr-TpfTsx_hQN2Xz6n-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="6Vdr-TpfTsx_hQN2Xz6n-9" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="360" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6Vdr-TpfTsx_hQN2Xz6n-13" connectable="0" parent="6Vdr-TpfTsx_hQN2Xz6n-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="全连接 D1,D2,D3" vertex="1">
+          <mxGeometry relative="1" x="0.8" as="geometry">
+            <mxPoint x="50" y="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6Vdr-TpfTsx_hQN2Xz6n-15" edge="1" parent="1" source="6Vdr-TpfTsx_hQN2Xz6n-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="6Vdr-TpfTsx_hQN2Xz6n-14" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6Vdr-TpfTsx_hQN2Xz6n-9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="T9&lt;div&gt;1x1000&lt;/div&gt;" vertex="1">
+          <mxGeometry height="40" width="80" x="160" y="239" as="geometry" />
+        </mxCell>
+        <mxCell id="6Vdr-TpfTsx_hQN2Xz6n-20" edge="1" parent="1" source="6Vdr-TpfTsx_hQN2Xz6n-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="6Vdr-TpfTsx_hQN2Xz6n-27">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6Vdr-TpfTsx_hQN2Xz6n-22" connectable="0" parent="6Vdr-TpfTsx_hQN2Xz6n-20" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="损失函数计算误差" vertex="1">
+          <mxGeometry relative="1" x="-0.3633" y="1" as="geometry">
+            <mxPoint x="49" y="12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6Vdr-TpfTsx_hQN2Xz6n-14" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="预测概率分布&lt;br&gt;&lt;div&gt;1x1000&lt;/div&gt;" vertex="1">
+          <mxGeometry height="40" width="80" x="160" y="319" as="geometry" />
+        </mxCell>
+        <mxCell id="6Vdr-TpfTsx_hQN2Xz6n-16" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="softmax 归一化到 [0,1]" vertex="1">
+          <mxGeometry height="30" width="140" x="200" y="284" as="geometry" />
+        </mxCell>
+        <mxCell id="6Vdr-TpfTsx_hQN2Xz6n-21" edge="1" parent="1" source="6Vdr-TpfTsx_hQN2Xz6n-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="6Vdr-TpfTsx_hQN2Xz6n-27">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6Vdr-TpfTsx_hQN2Xz6n-24" connectable="0" parent="6Vdr-TpfTsx_hQN2Xz6n-21" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="更新参数" vertex="1">
+          <mxGeometry relative="1" x="-0.62" y="1" as="geometry">
+            <mxPoint x="5" y="-140" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6Vdr-TpfTsx_hQN2Xz6n-17" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="标注概率分布&lt;br&gt;&lt;div&gt;1x1000&lt;/div&gt;" vertex="1">
+          <mxGeometry height="40" width="80" x="400" y="319" as="geometry" />
+        </mxCell>
+        <mxCell id="6Vdr-TpfTsx_hQN2Xz6n-23" edge="1" parent="1" source="6Vdr-TpfTsx_hQN2Xz6n-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;">
+          <mxGeometry relative="1" x="-0.2857" as="geometry">
+            <mxPoint x="360" y="80" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="6Vdr-TpfTsx_hQN2Xz6n-19" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="权重参数" vertex="1">
+          <mxGeometry height="40" width="80" x="320" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="6Vdr-TpfTsx_hQN2Xz6n-28" edge="1" parent="1" source="6Vdr-TpfTsx_hQN2Xz6n-27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="6Vdr-TpfTsx_hQN2Xz6n-19" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6Vdr-TpfTsx_hQN2Xz6n-27" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="误差" vertex="1">
+          <mxGeometry height="40" width="80" x="320" y="239" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
