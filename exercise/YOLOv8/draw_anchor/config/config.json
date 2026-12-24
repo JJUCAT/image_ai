@@ -1,0 +1,9 @@
+{
+  "output": "output",
+  "image_size": 640,
+  "layers": [
+    { "grid": 80, "stride": 8,  "color": [0, 0, 255] },
+    { "grid": 40, "stride": 16, "color": [0, 255, 0], "marker": "cross", "arm": 4 },
+    { "grid": 20, "stride": 32, "color": [255, 0, 0], "marker": "cross", "arm": 8 }
+  ]
+}
